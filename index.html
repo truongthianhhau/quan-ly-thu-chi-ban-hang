@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ Thu Chi Cửa Hàng</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📒 Sổ Thu Chi Cửa Hàng</h1>
+    <div class="month-picker">
+      <label for="month">Tháng</label>
+      <input type="month" id="month" />
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Tổng quan -->
+    <section class="cards">
+      <div class="card income">
+        <span class="card-label">Tổng thu</span>
+        <strong id="sumIncome">0 ₫</strong>
+      </div>
+      <div class="card expense">
+        <span class="card-label">Tổng chi</span>
+        <strong id="sumExpense">0 ₫</strong>
+      </div>
+      <div class="card profit">
+        <span class="card-label">Lãi / Lỗ</span>
+        <strong id="sumProfit">0 ₫</strong>
+      </div>
+      <div class="card today">
+        <span class="card-label">Hôm nay (thu − chi)</span>
+        <strong id="sumToday">0 ₫</strong>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Form nhập -->
+      <section class="panel">
+        <h2 id="formTitle">Thêm giao dịch</h2>
+        <form id="txForm" autocomplete="off">
+          <div class="type-toggle">
+            <label><input type="radio" name="type" value="thu" checked /> <span>💰 Thu</span></label>
+            <label><input type="radio" name="type" value="chi" /> <span>💸 Chi</span></label>
+          </div>
+
+          <label>Số tiền (₫)
+            <input type="text" id="amount" inputmode="numeric" placeholder="VD: 250.000" required />
+          </label>
+
+          <label>Danh mục
+            <select id="category"></select>
+          </label>
+
+          <label>Ngày
+            <input type="date" id="date" required />
+          </label>
+
+          <label>Ghi chú
+            <input type="text" id="note" maxlength="120" placeholder="VD: Bán 5 thùng nước ngọt" />
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="submitBtn">Lưu</button>
+            <button type="button" class="btn" id="cancelEdit" hidden>Hủy sửa</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Biểu đồ -->
+      <section class="panel">
+        <h2>Thu chi theo ngày</h2>
+        <canvas id="dailyChart" height="220"></canvas>
+        <div class="legend"><span class="dot income"></span>Thu <span class="dot expense"></span>Chi</div>
+
+        <h2 class="mt">Chi theo danh mục</h2>
+        <div id="categoryBars" class="cat-bars"></div>
+      </section>
+    </div>
+
+    <!-- Danh sách -->
+    <section class="panel">
+      <div class="list-head">
+        <h2>Giao dịch trong tháng</h2>
+        <div class="filters">
+          <select id="filterType">
+            <option value="all">Tất cả</option>
+            <option value="thu">Chỉ thu</option>
+            <option value="chi">Chỉ chi</option>
+          </select>
+          <input type="search" id="search" placeholder="Tìm ghi chú, danh mục…" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ngày</th><th>Loại</th><th>Danh mục</th><th>Ghi chú</th><th class="num">Số tiền</th><th></th></tr>
+          </thead>
+          <tbody id="txBody"></tbody>
+        </table>
+        <p id="empty" class="empty">Chưa có giao dịch nào trong tháng này.</p>
+      </div>
+
+      <div class="tools">
+        <button class="btn" id="exportCsv">⬇ Xuất Excel (CSV)</button>
+        <button class="btn" id="backup">💾 Sao lưu</button>
+        <label class="btn">📂 Khôi phục<input type="file" id="restore" accept=".json" hidden /></label>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Dữ liệu được lưu ngay trên trình duyệt của bạn. Nhớ sao lưu định kỳ.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
